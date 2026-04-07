@@ -1,0 +1,20 @@
+import axios from 'axios'
+
+const api = axios.create({
+  baseURL: '/api',
+  timeout: 60000,
+})
+
+export async function runSimulation(payload) {
+  const response = await api.post('/simulate', {
+    space: payload.space,
+    crowd: payload.crowd,
+    simulation: { dt: 0.1, max_steps: 800 }
+  })
+  return response.data
+}
+
+export async function checkHealth() {
+  const response = await api.get('/health')
+  return response.data
+}
