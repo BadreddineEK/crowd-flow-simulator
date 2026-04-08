@@ -2,7 +2,7 @@ import axios from 'axios'
 
 const api = axios.create({
   baseURL: '/api',
-  timeout: 60000,
+  timeout: 120000,
 })
 
 export async function runSimulation(payload) {
@@ -10,6 +10,16 @@ export async function runSimulation(payload) {
     space: payload.space,
     crowd: payload.crowd,
     simulation: { dt: 0.1, max_steps: 800 }
+  })
+  return response.data
+}
+
+export async function optimizeExits(payload) {
+  const response = await api.post('/optimize', {
+    space:      payload.space,
+    crowd:      payload.crowd,
+    simulation: { dt: 0.1, max_steps: 300 },
+    iterations: payload.iterations ?? 20,
   })
   return response.data
 }
